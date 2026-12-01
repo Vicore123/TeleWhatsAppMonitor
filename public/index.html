@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TelegramWhatsAppMonitor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div><p class="eyebrow">MONITOR DE PROMOÇÕES</p><h1>TelegramWhatsAppMonitor</h1><p class="muted">Encontre ofertas sem precisar acompanhar os grupos manualmente.</p></div>
+      <span id="overall" class="pill">Iniciando...</span>
+    </header>
+
+    <section class="status-grid">
+      <article class="panel"><div class="panel-title"><span>Telegram</span><span id="tg-dot" class="dot"></span></div><strong id="tg-status">Desconectado</strong><p id="tg-number" class="muted">Número da conta não identificado</p><p id="tg-error" class="error"></p></article>
+      <article class="panel"><div class="panel-title"><span>WhatsApp</span><span id="wa-dot" class="dot"></span></div><strong id="wa-status">Iniciando...</strong><p id="wa-number" class="muted">Número da conta não identificado</p><p id="wa-error" class="error"></p><p id="wa-delivery" class="muted"></p></article>
+      <article class="panel"><div class="panel-title"><span>Palavras-chave</span><span>⌕</span></div><strong id="keyword-count">1</strong><p class="muted">Termos monitorados</p></article>
+    </section>
+
+    <section class="columns">
+      <article class="panel">
+        <h2>Palavras-chave monitoradas</h2>
+        <p class="muted">Ativas neste momento:</p>
+        <div id="active-keywords" class="keyword-list"><span class="muted">Carregando...</span></div>
+        <label for="keywords">Nova lista de palavras-chave (uma por linha)</label>
+        <textarea id="keywords" rows="4" placeholder="Digite as palavras-chave desejadas"></textarea>
+        <p class="hint">Ao salvar, esta lista substitui os termos ativos. Teste rápido: use <strong>*</strong> para receber todas as novas mensagens. Use apenas temporariamente: isso pode gerar muitos alertas.</p>
+        <button id="save-keywords">Salvar palavras-chave</button>
+        <p id="keywords-result" class="notice"></p>
+      </article>
+
+      <article class="panel">
+        <h2>Destino do WhatsApp</h2>
+        <p class="muted">Este é o número que receberá os alertas. A conta conectada aparece no status acima.</p>
+        <label for="phone">WhatsApp de destino</label>
+        <input id="phone" placeholder="5511999999999" inputmode="numeric">
+        <p class="hint">Inclua código do país e DDD. Exemplo: 55 + DDD + número.</p>
+        <button id="save-whatsapp">Salvar número de destino</button>
+        <p id="whatsapp-settings-result" class="notice"></p>
+        <button id="test-whatsapp" class="secondary">Enviar teste ao WhatsApp salvo</button>
+        <p id="test-whatsapp-result" class="notice"></p>
+      </article>
+    </section>
+
+    <section class="columns">
+      <article class="panel">
+        <h2>Conectar Telegram</h2>
+        <p class="muted">Use seu número no formato internacional, incluindo +55.</p>
+        <label for="tg-phone">Número do Telegram</label>
+        <input id="tg-phone" placeholder="+55 85 99999-9999">
+        <button id="send-code">Enviar código</button>
+        <label for="tg-code">Código recebido</label>
+        <input id="tg-code" placeholder="Código do Telegram">
+        <label for="tg-password">Senha de verificação em duas etapas (se solicitada)</label>
+        <input id="tg-password" type="password" placeholder="Opcional">
+        <button id="verify-code" class="secondary">Confirmar e iniciar monitoramento</button>
+        <p id="tg-result" class="notice"></p>
+      </article>
+
+      <article class="panel qr-panel">
+        <div><h2>Conectar WhatsApp</h2><p class="muted">Quando aparecer o QR Code, abra Dispositivos conectados no WhatsApp do celular e escaneie.</p><p id="wa-instructions" class="notice">Aguardando inicialização...</p></div>
+        <img id="wa-qr" alt="QR Code do WhatsApp" hidden>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="list-head"><div><h2>Ofertas encontradas</h2><p class="muted">Últimas 100 correspondências detectadas.</p></div><button id="refresh" class="secondary small">Atualizar</button></div>
+      <div id="alerts" class="alerts"><p class="muted">Nenhuma oferta encontrada ainda.</p></div>
+    </section>
+    <section class="panel">
+      <div class="list-head"><div><h2>Diagnóstico</h2><p class="muted">Eventos recentes. Histórico completo em data/monitor.log.</p></div><button id="refresh-logs" class="secondary small">Atualizar logs</button></div>
+      <div id="logs" class="logs"><p class="muted">Carregando logs...</p></div>
+    </section>
+    <footer>Executando localmente no seu computador · Não compartilhe seus arquivos de sessão.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

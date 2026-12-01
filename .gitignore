@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+data/*.session
+data/*.sqlite*
+data/settings.json
+data/alerts.json
+data/monitor.log
+data/whatsapp-session/
+data/telegram-chats.json
+.wwebjs_auth/
+.wwebjs_cache/
