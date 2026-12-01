@@ -11,3 +11,5 @@ data/whatsapp-session/
 data/telegram-chats.json
 .wwebjs_auth/
 .wwebjs_cache/
+start-background.vbs
+start-tray.vbs

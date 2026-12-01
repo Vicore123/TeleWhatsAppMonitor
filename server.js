@@ -722,14 +722,73 @@ async function restoreTelegram() {
   }
 }
 
-const port = Number(process.env.PORT || 3000);
-app.listen(port, "127.0.0.1", async () => {
+let shuttingDown = false;
+let server;
+
+async function shutdownServer() {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  logEvent("info", "Encerrando servidor solicitado pelo controlador da bandeja.");
+  stopTelegramChatPolling();
+
+  const shutdownTimeout = setTimeout(() => {
+    logEvent("error", "Tempo limite ao encerrar o servidor.");
+    process.exit(1);
+  }, 15000);
+  shutdownTimeout.unref();
+
+  const serverClosed = new Promise((resolve, reject) => {
+    server.close(err => err ? reject(err) : resolve());
+  });
+
+  if (telegramClient) {
+    try {
+      await telegramClient.disconnect();
+    } catch (err) {
+      logEvent("error", "Falha ao desconectar Telegram durante o encerramento.", { error: err.message });
+    }
+    telegramClient = null;
+  }
+
+  if (whatsappClient) {
+    try {
+      await whatsappClient.destroy();
+    } catch (err) {
+      logEvent("error", "Falha ao encerrar WhatsApp durante o encerramento.", { error: err.message });
+    }
+    whatsappClient = null;
+  }
+
+  try {
+    await serverClosed;
+    clearTimeout(shutdownTimeout);
+    process.exit(0);
+  } catch (err) {
+    clearTimeout(shutdownTimeout);
+    logEvent("error", "Falha ao fechar o servidor HTTP.", { error: err.message });
+    process.exit(1);
+  }
+}
+
+server = app.listen(Number(process.env.PORT || 3000), "127.0.0.1", async () => {
   logEvent("info", "Servidor iniciado.", {
-    port,
+    port: Number(process.env.PORT || 3000),
     telegramApiConfigured: Boolean(process.env.TELEGRAM_API_ID && process.env.TELEGRAM_API_HASH),
     keywordCount: (settings.keywords || []).length,
     whatsappDestinationConfigured: Boolean(normalizeNumber(settings.whatsappNumber))
   });
+  if (shuttingDown) return;
   await restoreTelegram();
-  await initWhatsApp();
+  if (!shuttingDown) await initWhatsApp();
 });
+
+process.on("SIGINT", shutdownServer);
+process.on("SIGTERM", shutdownServer);
+
+if (process.env.TWM_TRAY_CONTROL === "1") {
+  process.stdin.setEncoding("utf8");
+  process.stdin.on("data", command => {
+    if (command.trim() === "stop") void shutdownServer();
+  });
+  process.stdin.on("end", () => void shutdownServer());
+}

@@ -47,7 +47,7 @@ Set-ExecutionPolicy -Scope Process Bypass
 .\install-startup.ps1
 ```
 
-Isso cria um atalho de inicialização para o usuário atual. O aplicativo será iniciado em segundo plano quando você entrar no Windows. Para remover, apague `TelegramWhatsAppMonitor.vbs` da pasta de Inicialização do Windows.
+Isso configura a inicialização automática para o usuário atual e cria o atalho `TelegramWhatsAppMonitor` na Área de Trabalho. Use esse atalho para iniciar o controlador sem deixar um terminal aberto. Ao iniciar, o aplicativo mostra um ícone na bandeja do sistema. Clique com o botão direito no ícone para abrir o painel, iniciar ou parar o monitor, ou encerrar o aplicativo; um duplo clique abre o painel. Execute o mesmo comando novamente para recriar os atalhos. Para desativar a inicialização automática, apague `TelegramWhatsAppMonitor.lnk` da pasta de Inicialização do Windows; o atalho da Área de Trabalho continuará funcionando.
 
 ## Segurança
 
